@@ -1,0 +1,204 @@
+Tujuan: Buat sebuah aplikasi web full-stack untuk top-up game bernama "DFN Store" menggunakan teknologi yang telah ditentukan. Kamu WAJIB mengikuti semua spesifikasi teknis dan fungsional di bawah ini tanpa kecuali.
+
+BAGIAN 1: SPESIFIKASI TEKNIS UTAMA
+ 1. Frontend:
+
+  - Framework: React.js (Gunakan JavaScript, bukan TypeScript).
+
+  - Manajemen State: Gunakan React Hooks (useState, useEffect, useContext). Hindari Redux.
+
+   - Routing: Gunakan react-router-dom untuk navigasi halaman.
+
+   - Komunikasi API: Gunakan axios untuk semua permintaan HTTP ke backend.
+
+   - Styling: Gunakan Tailwind CSS untuk semua styling. Buat antarmuka yang bersih, modern, dan sepenuhnya responsif.
+
+ 2. Backend:
+
+   - Framework: Node.js dengan Express.js.
+
+   - Arsitektur: Terapkan prinsip Clean Architecture. Pisahkan dengan jelas antara controllers, services, repositories, dan models.
+
+   - API: Bangun API dengan mengikuti prinsip RESTful.
+
+  3. Database:
+
+  - Sistem Database: MySQL. Ini adalah persyaratan mutlak. Kamu HARUS  menggunakan MySQL. Jangan gunakan database lain seperti MongoDB, PostgreSQL, atau SQLite. Semua koneksi, skema, dan query harus ditulis untuk MySQL.
+
+  - Operasi: Aplikasi harus mendukung operasi CRUD (Create, Read, Update, Delete) untuk entitas utama.
+
+  4. Fitur Wajib Lainnya (Backend):
+
+  - Autentikasi & Autorisasi:
+
+    - Sistem registrasi dan login menggunakan JWT (JSON Web Tokens).
+
+    - Terdapat dua peran (role): admin dan user.
+
+    - Terapkan proteksi route berdasarkan peran.
+
+    - Gunakan bcrypt.js untuk melakukan hashing pada semua password pengguna.
+
+    - Validasi Data: Validasi semua request body yang masuk menggunakan express-validator atau joi. Contoh: password harus memiliki 6-8 karakter.
+
+    - Manajemen File: Sediakan fitur untuk upload file (gambar) menggunakan multer. Simpan file di server.
+
+    - Cetak PDF: Buat satu fitur di panel admin untuk men-generate laporan data (misalnya, laporan transaksi) ke dalam format PDF. Gunakan library seperti pdfkit.
+
+    - Manajemen Konfigurasi: Gunakan environment variables (.env) untuk menyimpan semua data sensitif (koneksi database, secret key JWT, kunci API Midtrans).
+
+    - Payment Gateway: Integrasikan dengan Midtrans Sandbox. Buat endpoint untuk membuat transaksi dan tangani notifikasi dari Midtrans.
+
+BAGIAN 2: ALUR & FITUR APLIKASI
+A. Halaman Publik & Pengguna (User)
+ - UI/UX:
+
+  - Gunakan light mode, desain sederhana, dan intuitif.
+
+  - Gunakan ikon SVG profesional untuk semua ikon. Jangan gunakan emoji.
+
+  - Tampilan harus responsif untuk mobile, tablet, dan desktop.
+
+ - Alur:
+
+   - Pengguna yang belum login dapat melihat halaman utama dan produk.
+
+   - Ketika pengguna menekan tombol "Checkout" atau ingin mengakses halaman profil/transaksi, mereka harus login terlebih dahulu.
+
+ - Halaman-halaman:
+
+   1.Register: Form berisi username, email, password, dan pilihan role (secara default adalah 'user').
+
+   2.Login: Form berisi username atau email dan password.
+
+   3.Halaman Utama (/):
+
+      - Navbar: Logo & nama toko "DFN Store", search bar, dan dropdown profil (jika sudah login) yang berisi link ke "Profil", "Riwayat Transaksi", dan tombol "Logout".
+
+      - Carousel: Carousel gambar landscape untuk promosi.
+
+      - Daftar Produk: Tampilkan semua produk dalam bentuk cards. Setiap card memiliki gambar, nama game, dan tombol "Beli".
+
+   4. Halaman Detail Produk (/product/:id):
+
+      - Menampilkan detail produk.
+
+      - Form untuk menginput ID/Username game.
+
+      - Daftar item yang bisa dibeli (misal: 100 diamonds, 250 diamonds).
+
+      - Tombol "Checkout".
+
+   5. Halaman Pembayaran (/payment/:orderId):
+
+      - Tampil setelah menekan "Checkout".
+
+      - Menampilkan satu card berisi: status transaksi (misal: 'pending'), detail pesanan, dan detail pembayaran.
+
+      - Tombol "Bayar Sekarang" yang ketika diklik akan memicu snap window dari Midtrans. Logika ini diatur dari backend.
+
+    6. Halaman Riwayat Transaksi (/transactions):
+
+      - Menampilkan daftar semua transaksi yang pernah dilakukan pengguna, beserta statusnya.
+
+    7. Halaman Profil (/profile):
+
+       - Menampilkan informasi pengguna.
+
+       - Form untuk mengedit username, email, dan password.
+
+       - Fitur untuk meng-upload atau mengubah foto profil.
+
+    8. Footer: Footer sederhana berisi informasi hak cipta.
+
+B. Halaman Admin
+  - UI/UX:
+
+     - Gunakan layout panel admin dengan sidebar di sebelah kiri. Boleh menggunakan template gratis seperti Tabler.
+
+     - Desain konsisten dengan halaman user (light mode, font, warna).
+
+   - Halaman-halaman:
+
+     1. Sidebar: Navigasi berisi link ke "Dashboard", "Produk", "Item", "Order", dan "Logout".
+
+     2. Dashboard (/admin/dashboard):
+
+         - Menampilkan ringkasan data seperti jumlah user, total transaksi, dan pendapatan.
+
+         - Tampilkan grafik (gunakan Chart.js) dan tabel laporan keuangan.
+
+Sediakan tombol "Cetak Laporan (PDF)".
+
+      3. Halaman Produk (/admin/products):
+
+          - Tampilkan semua produk dalam bentuk tabel.
+
+          - Sediakan fungsionalitas CRUD (Create, Read, Update, Delete) untuk produk.
+
+          - Form untuk menambah/mengedit produk harus menyertakan input untuk nama produk dan upload gambar.
+
+       4. Halaman Item (/admin/items):
+
+           - Tampilkan item-item berdasarkan produk yang dipilih.
+
+           - Sediakan fungsionalitas CRUD untuk item (misal: nama item, harga, gambar/ikon item).
+
+           - UI halaman ini bisa dibuat mirip dengan halaman Produk.
+
+        5. Halaman Order (/admin/orders):
+
+           - Tampilkan semua pesanan dari user dalam bentuk tabel.
+
+           - Admin dapat mengubah status pesanan (misal: dari 'pending' menjadi 'success' atau 'failed').
+
+
+RANCANGAN HALAMAN DAN CSS WEB REACT FRONT END 
+
+/
+│   ├── user/                        # Halaman untuk login register user dan admin
+│   │    ├── login.jsx               # Halaman Login
+│   │    └── register.jsx            # Halaman register
+│   ├── user/                        # Halaman untuk user/client
+│   │    ├── index.jsx               # Halaman utama user (produk, carousel)
+│   │    ├── product-detail.jsx      # Detail product & input username game
+│   │    ├── payment.jsx             # Pembayaran setelah klik checkout
+│   │    ├── transactions.jsx        # Riwayat transaksi
+│   │    └── profile.jsx             # Profil user termasuk update gambar profile (update informasi)
+│   │
+│   └── admin/                       # Halaman untuk admin panel
+│        ├── dashboard.jsx           # Dashboard ringkasan
+│        ├── products.jsx            # CRUD Produk
+│        ├── items.jsx               # CRUD Item Produk
+│        └── orders.jsx              # Kelola pesanan
+│
+├── css/
+│   ├── global.css                   # Styling umum (navbar, footer, reset)
+│   ├── auth.css                     # Styling login & register
+│   ├── user.css                     # Styling untuk semua halaman user
+│   ├── admin.css                    # Styling untuk layout admin
+│   └── responsive.css               # Styling responsif (mobile/tablet)
+
+Struktur Folder Backend (Node.js + Express) dengan Clean Architecture
+Berikut adalah struktur folder yang direkomendasikan untuk backend Anda. Struktur ini memisahkan setiap lapisan tanggung jawab, membuat kode lebih bersih, mudah diuji, dan skalabel.
+
+backend/
+├── src/
+│   ├── config/          # Konfigurasi aplikasi
+│   ├── controllers/     # Mengelola request & response HTTP
+│   ├── middlewares/     # Middleware (e.g., autentikasi, validasi)
+│   ├── models/          # Definisi skema data (khusus untuk ORM)
+│   ├── repositories/    # Logika interaksi langsung dengan database
+│   ├── routes/          # Definisi endpoint API
+│   ├── services/        # Logika bisnis utama aplikasi
+│   └── utils/           # Fungsi bantuan/utilitas
+│
+├── uploads/             # Direktori untuk menyimpan file yang di-upload
+├── .env                 # File environment variables (JANGAN di-commit ke Git)
+├── server.js            # Titik masuk utama aplikasi (entry point)
+└── package.json         # Konfigurasi proyek dan dependensi
+
+
+
+
+
